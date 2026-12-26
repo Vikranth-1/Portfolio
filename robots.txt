@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /seo.html
 
 Sitemap: https://vikranth-1.github.io/Portfolio/sitemap.xml

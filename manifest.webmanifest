@@ -1,0 +1,18 @@
+{
+  "name": "Vikranth Vijayakumar | Software Engineer Portfolio",
+  "short_name": "Vikranth V",
+  "description": "Official portfolio of Vikranth Vijayakumar (Vikranth V), Software Engineer at Quantum Q Labs and B.Tech IT student at KIOT, Salem.",
+  "start_url": "/Portfolio/",
+  "scope": "/Portfolio/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "profile.jpeg",
+      "sizes": "400x400",
+      "type": "image/jpeg"
+    }
+  ]
+}
