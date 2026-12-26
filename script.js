@@ -33,6 +33,20 @@ const PORTFOLIO_DATA = {
   ]
 };
 
+/* --- Safe Storage Helpers (prevents SecurityError crashes in strict Edge/privacy modes) --- */
+function safeLocalGet(key) {
+  try { return localStorage.getItem(key); } catch (_) { return null; }
+}
+function safeLocalSet(key, val) {
+  try { localStorage.setItem(key, val); } catch (_) {}
+}
+function safeSessionGet(key) {
+  try { return sessionStorage.getItem(key); } catch (_) { return null; }
+}
+function safeSessionSet(key, val) {
+  try { sessionStorage.setItem(key, val); } catch (_) {}
+}
+
 function navigate(url) {
   window.location.href = url;
 }
@@ -91,7 +105,7 @@ function fallbackCopy(text, cb) {
 /* --- Theme Management --- */
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
+  safeLocalSet('theme', theme);
   const toggleBtn = document.getElementById('darkModeToggle');
   if (toggleBtn) {
     const isDark = theme === 'dark';
@@ -115,7 +129,7 @@ function toggleTheme() {
 }
 
 function initTheme() {
-  const saved = localStorage.getItem('theme');
+  const saved = safeLocalGet('theme');
   const initial = saved || 'dark';
   applyTheme(initial);
 
@@ -675,7 +689,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* --- Synthesized Web Audio Micro-SFX (Opt-in) --- */
 let audioCtx = null;
-let sfxEnabled = localStorage.getItem('sfx') === 'on';
+let sfxEnabled = safeLocalGet('sfx') === 'on';
 
 function playMicroTick(freq = 540, duration = 0.045) {
   if (!sfxEnabled) return;
@@ -711,7 +725,7 @@ function initSFXToggle() {
   btns.forEach((btn) => {
     btn.addEventListener('click', () => {
       sfxEnabled = !sfxEnabled;
-      localStorage.setItem('sfx', sfxEnabled ? 'on' : 'off');
+      safeLocalSet('sfx', sfxEnabled ? 'on' : 'off');
       sync();
       if (sfxEnabled) playMicroTick(660, 0.06);
       showToast(sfxEnabled ? 'Micro SFX enabled' : 'Micro SFX muted');
@@ -728,7 +742,7 @@ function initSFXToggle() {
 /* --- Accent Color Theme Switcher --- */
 function setAccent(accent) {
   document.documentElement.setAttribute('data-accent', accent);
-  localStorage.setItem('accent', accent);
+  safeLocalSet('accent', accent);
   document.querySelectorAll('[data-set-accent]').forEach((sw) => {
     sw.classList.toggle('active', sw.getAttribute('data-set-accent') === accent);
   });
@@ -736,7 +750,7 @@ function setAccent(accent) {
 }
 
 function initAccents() {
-  const saved = localStorage.getItem('accent') || 'cobalt';
+  const saved = safeLocalGet('accent') || 'cobalt';
   document.documentElement.setAttribute('data-accent', saved);
   document.querySelectorAll('[data-set-accent]').forEach((sw) => {
     sw.classList.toggle('active', sw.getAttribute('data-set-accent') === saved);
@@ -760,7 +774,7 @@ function initAccents() {
 }
 
 /* --- 3D Spatial Depth Mode Toggle --- */
-let mode3D = localStorage.getItem('mode3d') === 'on';
+let mode3D = safeLocalGet('mode3d') === 'on';
 
 function sync3DMode() {
   document.body.classList.toggle('mode-3d', mode3D);
@@ -772,7 +786,7 @@ function sync3DMode() {
 
 function toggle3DMode() {
   mode3D = !mode3D;
-  localStorage.setItem('mode3d', mode3D ? 'on' : 'off');
+  safeLocalSet('mode3d', mode3D ? 'on' : 'off');
   sync3DMode();
   playMicroTick(mode3D ? 720 : 420, 0.07);
   showToast(mode3D ? '3D Spatial View ON' : '3D Spatial View OFF');
@@ -1232,7 +1246,7 @@ function initScratchCard(forceShow = false) {
   const isHome = !!(document.getElementById('hero-heading'));
   if (!isHome) return;
 
-  const alreadyScratched = sessionStorage.getItem('portfolio_scratched') === '1';
+  const alreadyScratched = safeSessionGet('portfolio_scratched') === '1';
   if (alreadyScratched && !forceShow) return;
 
   document.getElementById('scratch-overlay')?.remove();
@@ -1350,7 +1364,7 @@ function initScratchCard(forceShow = false) {
   const revealAll = () => {
     if (done) return;
     done = true;
-    sessionStorage.setItem('portfolio_scratched', '1');
+    safeSessionSet('portfolio_scratched', '1');
     hudEl.classList.add('hidden');
     overlay.classList.add('revealed');
     document.body.style.overflow = '';
