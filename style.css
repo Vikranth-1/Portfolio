@@ -2813,6 +2813,8 @@ body.mode-3d::before {
   inset: 0;
   z-index: 3500;
   touch-action: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s ease;
 }
 
@@ -3844,4 +3846,32 @@ body.glass-shake {
   box-shadow:
     0 14px 36px -16px rgba(15, 23, 42, 0.18),
     0 0 24px -10px rgba(245, 158, 11, 0.32);
+}
+
+/* Tighten home single-window fit so About Me never clips on 1366x768 / 1536x730 laptops */
+@media (min-width: 981px) {
+  .home-single-window {
+    padding-top: calc(var(--nav-height) + 6px);
+    padding-bottom: 12px;
+  }
+  .home-single-window .bento-dense {
+    gap: 10px;
+  }
+  .home-single-window .bento-card {
+    padding: 15px 18px;
+  }
+  .home-single-window .portrait-card {
+    padding: 8px;
+    gap: 6px;
+  }
+  .home-single-window .hero-card {
+    padding: 18px 22px;
+    min-height: 0;
+  }
+  .home-single-window .portrait-card {
+    min-height: 0;
+  }
+  .home-single-window .marquee-card {
+    padding: 9px 0 !important;
+  }
 }
