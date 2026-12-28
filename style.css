@@ -2839,8 +2839,8 @@ body.mode-3d::before {
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px 8px 16px;
+  justify-content: center;
+  padding: 6px;
   border-radius: var(--radius-pill);
   background: rgba(9, 9, 11, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.16);

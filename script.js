@@ -1259,7 +1259,6 @@ function initScratchCard(forceShow = false) {
   overlay.innerHTML = `
     <canvas id="scratch-canvas"></canvas>
     <div id="scratch-hud" class="scratch-hud">
-      <span id="scratch-pct">0 / 2 scratches</span>
       <button type="button" id="scratch-skip" class="scratch-skip-btn">Reveal All</button>
     </div>
   `;
@@ -1268,7 +1267,6 @@ function initScratchCard(forceShow = false) {
 
   const canvas = document.getElementById('scratch-canvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  const pctEl = document.getElementById('scratch-pct');
   const hudEl = document.getElementById('scratch-hud');
   const skipBtn = document.getElementById('scratch-skip');
 
@@ -1395,7 +1393,6 @@ function initScratchCard(forceShow = false) {
   const updateScratchCount = () => {
     if (done) return;
     scratches++;
-    if (pctEl) pctEl.textContent = `${Math.min(scratches, REQUIRED_SCRATCHES)} / ${REQUIRED_SCRATCHES} scratches`;
     if (scratches >= REQUIRED_SCRATCHES) {
       revealAll();
     }
